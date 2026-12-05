@@ -485,9 +485,8 @@ annotateDbSNP <- function(annoDir = NULL,
 #' @param workDir character string giving the path to and name of working
 #'     directory. NULL by default that means the current working
 #'     directory.
-#' @return an object of class list with two slots and two new TXT file in
-#'     tab-delimited format with basic and extended annotation of
-#'     provided single nucleotide variations.
+#' @return a data.frame with the basic annotation of the provided
+#'     single nucleotide variations.
 #' @author Ilia M. Ilyushonak, Vasily V. Grinev.
 #' @examples
 #' ex <- system.file("extdata", package = "huGSVcalleR")
@@ -544,6 +543,9 @@ annotateBasic <- function(vcfDir = NULL,
         col.names = TRUE,
         row.names = FALSE
     )
+
+
+    return(SNVs)
 }
 
 #' Load reference gene annotations
@@ -652,21 +654,14 @@ annotateBasic <- function(vcfDir = NULL,
 #' @noRd
 .resolveBasicOutputFile <- function(workDir, vcfFile, output) {
     if (is.null(x = output)) {
-        paste(
-            workDir,
-            sub(
-                pattern = ".vcf.bgz",
-                replacement = ", basic annotation.txt",
-                x = vcfFile
-            ),
-            sep = "/"
+        base_name <- sub(
+          pattern = "\\.vcf(\\.bgz|\\.gz)?$",
+          replacement = "",
+          x = vcfFile
         )
+        file.path(workDir, paste0(base_name, ", basic annotation.txt"))
     } else {
-        paste(
-            workDir,
-            paste(output, "basic annotation", "txt", sep = "."),
-            sep = "/"
-        )
+        file.path(workDir, paste(output, "basic annotation", "txt", sep = "."))
     }
 }
 
