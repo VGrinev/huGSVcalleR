@@ -11,7 +11,7 @@ while(<FILE>){
     chomp;
     if (/^\s*$/) { #discard blank lines;
         next;
-    } 
+    }
     elsif (/^>/) { #discard comment lines;
         next;
     }
@@ -23,8 +23,8 @@ while(<FILE>){
     my $str = $_;
     print $str."\t";
     $str = uc($str);
-        if ($usemaxent) { 
-            print sprintf("%.2f", 
+        if ($usemaxent) {
+            print sprintf("%.2f",
                           &log2(&scoreconsensus($str)*&maxentscore(&getrest($str),\@metables)))."\n";
         }
     }
@@ -49,7 +49,8 @@ sub hashseq{
 }
 
 sub makemaxentscores{
-    my $dir = "MaxEntScanModels/";
+    use FindBin qw($RealBin);
+    my $dir = "$RealBin/MaxEntScanModels/";
     my @list = ('me2x3acc1','me2x3acc2','me2x3acc3','me2x3acc4',
                 'me2x3acc5','me2x3acc6','me2x3acc7','me2x3acc8','me2x3acc9');
     my @metables;
@@ -86,7 +87,7 @@ sub maxentscore{
     $sc[8] = $metables[8]{&hashseq(substr($seq,14,4))};
     my $finalscore = $sc[0] * $sc[1] * $sc[2] * $sc[3] * $sc[4] / ($sc[5] * $sc[6] * $sc[7] * $sc[8]);
     return $finalscore;
-}    
+}
 
 sub getrest{
     my $seq = shift;
@@ -97,22 +98,22 @@ sub getrest{
 sub scoreconsensus{
     my $seq = shift;
     my @seqa = split(//,uc($seq));
-    my %bgd; 
-    $bgd{'A'} = 0.27; 
-    $bgd{'C'} = 0.23; 
-    $bgd{'G'} = 0.23; 
-    $bgd{'T'} = 0.27;  
+    my %bgd;
+    $bgd{'A'} = 0.27;
+    $bgd{'C'} = 0.23;
+    $bgd{'G'} = 0.23;
+    $bgd{'T'} = 0.27;
     my %cons1;
     $cons1{'A'} = 0.9903;
     $cons1{'C'} = 0.0032;
     $cons1{'G'} = 0.0034;
     $cons1{'T'} = 0.0030;
     my %cons2;
-    $cons2{'A'} = 0.0027; 
-    $cons2{'C'} = 0.0037; 
-    $cons2{'G'} = 0.9905; 
+    $cons2{'A'} = 0.0027;
+    $cons2{'C'} = 0.0037;
+    $cons2{'G'} = 0.9905;
     $cons2{'T'} = 0.0030;
-    my $addscore = $cons1{$seqa[18]} * $cons2{$seqa[19]}/ ($bgd{$seqa[18]} * $bgd{$seqa[19]}); 
+    my $addscore = $cons1{$seqa[18]} * $cons2{$seqa[19]}/ ($bgd{$seqa[18]} * $bgd{$seqa[19]});
     return $addscore;
 }
 
