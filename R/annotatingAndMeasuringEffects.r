@@ -2161,12 +2161,15 @@ introduceSNVtoSSs <- function(x,
 #' @author Vasily V. Grinev, Nadzeya A. Boyeva.
 #' @examples
 #' if (nzchar(Sys.which("perl"))) {
-#'     sites <- Biostrings::DNAStringSet(c(donor = "CAGGTAAGT"))
-#'     local({
-#'         old <- setwd(system.file("extdata", package = "huGSVcalleR"))
-#'         on.exit(setwd(old))
-#'         scoreSSs(x = sites, type = 5)
-#'     })
+#'     # Donor splice site (5')
+#'     donor <- Biostrings::DNAStringSet(c(donor = "CAGGTAAGT"))
+#'     scoreSSs(x = donor, type = 5)
+#'
+#'     # Acceptor splice site (3')
+#'     acceptor <- Biostrings::DNAStringSet(
+#'         c(acceptor = "TTTTTTTTTTTCAGGTAAGTAAA")
+#'     )
+#'     scoreSSs(x = acceptor, type = 3)
 #' }
 #' @export
 #' @importFrom Biostrings readDNAStringSet width uniqueLetters
