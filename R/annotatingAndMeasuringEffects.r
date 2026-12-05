@@ -2236,10 +2236,14 @@ scoreSSs <- function(x, type, workDir = NULL) {
     }
     if (!all(uniqueLetters(x = seqSSs) %in%
         c("a", "c", "g", "t", "G", "C", "T", "A"))) {
-        warning(
-            "Some sequences showed characters apart from A, C, G and T. ",
-            "Scores can't be calculated for the incorrect records."
-        )
+        hasN <- grepl("[^acgtACGT]", as.character(seqSSs))
+        if (any(hasN)) {
+          stop(
+            "Sequences contain invalid characters (N or other): ",
+            paste(names(seqSSs)[hasN], collapse = ", "),
+            ". Remove these sequences before scoring."
+          )
+        }
     }
     invisible(NULL)
 }
